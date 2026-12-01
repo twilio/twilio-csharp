@@ -65,6 +65,7 @@ namespace Twilio.TwiML.Voice
             public static readonly LanguageEnum BnIn = new LanguageEnum("bn-IN");
             public static readonly LanguageEnum CaEs = new LanguageEnum("ca-ES");
             public static readonly LanguageEnum CsCz = new LanguageEnum("cs-CZ");
+            public static readonly LanguageEnum CyGb = new LanguageEnum("cy-GB");
             public static readonly LanguageEnum DaDk = new LanguageEnum("da-DK");
             public static readonly LanguageEnum DeDe = new LanguageEnum("de-DE");
             public static readonly LanguageEnum ElGr = new LanguageEnum("el-GR");
