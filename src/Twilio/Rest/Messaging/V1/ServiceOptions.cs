@@ -225,6 +225,12 @@ namespace Twilio.Rest.Messaging.V1
     public class ReadServiceOptions : ReadOptions<ServiceResource>
     {
     
+        ///<summary> Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400. </summary> 
+        public string FriendlyNameQuery { get; set; }
+
+        ///<summary> Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid. </summary> 
+        public string SenderSidQuery { get; set; }
+
 
 
 
@@ -237,6 +243,14 @@ namespace Twilio.Rest.Messaging.V1
             if (PageSize != null)
             {
                 p.Add(new KeyValuePair<string, string>("PageSize", PageSize.ToString()));
+            }
+            if (FriendlyNameQuery != null)
+            {
+                p.Add(new KeyValuePair<string, string>("FriendlyNameQuery", FriendlyNameQuery));
+            }
+            if (SenderSidQuery != null)
+            {
+                p.Add(new KeyValuePair<string, string>("SenderSidQuery", SenderSidQuery));
             }
             return p;
         }

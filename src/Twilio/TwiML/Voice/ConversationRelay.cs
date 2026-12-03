@@ -172,6 +172,10 @@ namespace Twilio.TwiML.Voice
         /// The ID or the unique name of the Conversation configuration to be used
         /// </summary>
         public string ConversationConfiguration { get; set; }
+        /// <summary>
+        /// Minimum duration of silence that indicates the end of a turn
+        /// </summary>
+        public string TurnMinSilence { get; set; }
 
         /// <summary>
         /// Create a new ConversationRelay
@@ -239,6 +243,7 @@ namespace Twilio.TwiML.Voice
         /// <param name="conversationId"> The ID of the Conversation </param>
         /// <param name="conversationConfiguration"> The ID or the unique name of the Conversation configuration to be used
         ///                                 </param>
+        /// <param name="turnMinSilence"> Minimum duration of silence that indicates the end of a turn </param>
         public ConversationRelay(string url = null,
                                  string language = null,
                                  string ttsLanguage = null,
@@ -277,7 +282,8 @@ namespace Twilio.TwiML.Voice
                                  bool? echoPromptFiltering = null,
                                  bool? turnDetection = null,
                                  string conversationId = null,
-                                 string conversationConfiguration = null) : base("ConversationRelay")
+                                 string conversationConfiguration = null,
+                                 string turnMinSilence = null) : base("ConversationRelay")
         {
             this.Url = url;
             this.LanguageAttribute = language;
@@ -318,6 +324,7 @@ namespace Twilio.TwiML.Voice
             this.TurnDetection = turnDetection;
             this.ConversationId = conversationId;
             this.ConversationConfiguration = conversationConfiguration;
+            this.TurnMinSilence = turnMinSilence;
         }
 
         /// <summary>
@@ -482,6 +489,10 @@ namespace Twilio.TwiML.Voice
             {
                 attributes.Add(new XAttribute("conversationConfiguration", this.ConversationConfiguration));
             }
+            if (this.TurnMinSilence != null)
+            {
+                attributes.Add(new XAttribute("turnMinSilence", this.TurnMinSilence));
+            }
             return attributes;
         }
 
@@ -532,6 +543,27 @@ namespace Twilio.TwiML.Voice
         public ConversationRelay Language(Language language)
         {
             this.Append(language);
+            return this;
+        }
+
+        /// <summary>
+        /// Create a new <Failover/> element and append it as a child of this element.
+        /// </summary>
+        public ConversationRelay Failover()
+        {
+            var newChild = new Failover();
+            this.Append(newChild);
+            return this;
+        }
+
+        /// <summary>
+        /// Append a <Failover/> element as a child of this element
+        /// </summary>
+        /// <param name="failover"> A Failover instance. </param>
+        [System.Obsolete("This method is deprecated, use .Append() instead.")]
+        public ConversationRelay Failover(Failover failover)
+        {
+            this.Append(failover);
             return this;
         }
 

@@ -169,6 +169,10 @@ namespace Twilio.TwiML.Voice
         /// </summary>
         public string CallerId { get; set; }
         /// <summary>
+        /// Display name to show in the SIP From header
+        /// </summary>
+        public string CallerDisplayName { get; set; }
+        /// <summary>
         /// Record the call
         /// </summary>
         public Dial.RecordEnum Record { get; set; }
@@ -235,6 +239,7 @@ namespace Twilio.TwiML.Voice
         /// <param name="hangupOnStar"> Hangup call on star press </param>
         /// <param name="timeLimit"> Max time length </param>
         /// <param name="callerId"> Caller ID to display </param>
+        /// <param name="callerDisplayName"> Display name to show in the SIP From header </param>
         /// <param name="record"> Record the call </param>
         /// <param name="trim"> Trim the recording </param>
         /// <param name="recordingStatusCallback"> Recording status callback URL </param>
@@ -259,6 +264,7 @@ namespace Twilio.TwiML.Voice
                     bool? hangupOnStar = null,
                     int? timeLimit = null,
                     string callerId = null,
+                    string callerDisplayName = null,
                     Dial.RecordEnum record = null,
                     Dial.TrimEnum trim = null,
                     Uri recordingStatusCallback = null,
@@ -281,6 +287,7 @@ namespace Twilio.TwiML.Voice
             this.HangupOnStar = hangupOnStar;
             this.TimeLimit = timeLimit;
             this.CallerId = callerId;
+            this.CallerDisplayName = callerDisplayName;
             this.Record = record;
             this.Trim = trim;
             this.RecordingStatusCallback = recordingStatusCallback;
@@ -334,6 +341,10 @@ namespace Twilio.TwiML.Voice
             if (this.CallerId != null)
             {
                 attributes.Add(new XAttribute("callerId", this.CallerId));
+            }
+            if (this.CallerDisplayName != null)
+            {
+                attributes.Add(new XAttribute("callerDisplayName", this.CallerDisplayName));
             }
             if (this.Record != null)
             {

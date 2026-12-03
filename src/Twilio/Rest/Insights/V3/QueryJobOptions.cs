@@ -69,6 +69,36 @@ namespace Twilio.Rest.Insights.V3
 
     }
 
+    /// <summary> Request cancellation of a PENDING or RUNNING asynchronous query operation. Returns 200 OK with the operation's current status. The client should poll the status endpoint to confirm the terminal CANCELLED state.  </summary>
+    public class DeleteQueryJobOptions : IOptions<QueryJobResource>
+    {
+        
+        ///<summary> The unique identifier for the asynchronous query operation, in TTID format. </summary> 
+        public string PathOperationId { get; }
+
+
+
+        /// <summary> Construct a new DeleteQueryJobOptions </summary>
+        /// <param name="pathOperationId"> The unique identifier for the asynchronous query operation, in TTID format. </param>
+        public DeleteQueryJobOptions(string pathOperationId)
+        {
+            PathOperationId = pathOperationId;
+        }
+
+        
+        /// <summary> Generate the necessary parameters </summary>
+        public List<KeyValuePair<string, string>> GetParams()
+        {
+            var p = new List<KeyValuePair<string, string>>();
+
+            return p;
+        }
+
+    
+
+    }
+
+
     /// <summary> Poll the operation status. When status is COMPLETED, the response includes query results inline. When FAILED, the response includes error details conforming to the OperationError schema.  </summary>
     public class FetchQueryJobOptions : IOptions<QueryJobFetchResource>
     {

@@ -485,30 +485,38 @@ namespace Twilio.Rest.Messaging.V1
         #endif
         /// <summary> read </summary>
         /// <param name="pageSize"> How many resources to return in each list page. The default is 50, and the maximum is 1000. </param>
+        /// <param name="friendlyNameQuery"> Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400. </param>
+        /// <param name="senderSidQuery"> Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid. </param>
         /// <param name="limit"> Record limit </param>
         /// <param name="client"> Client to make requests to Twilio </param>
         /// <returns> A single instance of Service </returns>
         public static ResourceSet<ServiceResource> Read(
                                                      long? pageSize = null,
+                                                     string friendlyNameQuery = null,
+                                                     string senderSidQuery = null,
                                                      long? limit = null,
                                                     ITwilioRestClient client = null)
         {
-            var options = new ReadServiceOptions(){ PageSize = pageSize, Limit = limit};
+            var options = new ReadServiceOptions(){ PageSize = pageSize, FriendlyNameQuery = friendlyNameQuery, SenderSidQuery = senderSidQuery, Limit = limit};
             return Read(options, client);
         }
 
         #if !NET35
         /// <summary> read </summary>
         /// <param name="pageSize"> How many resources to return in each list page. The default is 50, and the maximum is 1000. </param>
+        /// <param name="friendlyNameQuery"> Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400. </param>
+        /// <param name="senderSidQuery"> Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid. </param>
         /// <param name="limit"> Record limit </param>
         /// <param name="client"> Client to make requests to Twilio </param>
         /// <returns> Task that resolves to A single instance of Service </returns>
         public static async System.Threading.Tasks.Task<ResourceSet<ServiceResource>> ReadAsync(
                                                                                              long? pageSize = null,
+                                                                                             string friendlyNameQuery = null,
+                                                                                             string senderSidQuery = null,
                                                                                              long? limit = null,
                                                                                             ITwilioRestClient client = null)
         {
-            var options = new ReadServiceOptions(){ PageSize = pageSize, Limit = limit};
+            var options = new ReadServiceOptions(){ PageSize = pageSize, FriendlyNameQuery = friendlyNameQuery, SenderSidQuery = senderSidQuery, Limit = limit};
             return await ReadAsync(options, client);
         }
         #endif
@@ -524,10 +532,12 @@ namespace Twilio.Rest.Messaging.V1
 
         public static ResourceSetResponse<ServiceResource> ReadWithHeaders(
             long? pageSize = null,
+            string friendlyNameQuery = null,
+            string senderSidQuery = null,
             long? limit = null,
             ITwilioRestClient client = null)
         {
-            var options = new ReadServiceOptions(){ PageSize = pageSize, Limit = limit};
+            var options = new ReadServiceOptions(){ PageSize = pageSize, FriendlyNameQuery = friendlyNameQuery, SenderSidQuery = senderSidQuery, Limit = limit};
             return ReadWithHeaders(options, client);
         }
 

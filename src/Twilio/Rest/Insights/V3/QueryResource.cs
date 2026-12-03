@@ -234,12 +234,36 @@ public class QueryCreateResource : Resource
                 }
             }
         }
+        public class InsightsQueryRequestProperties
+        {
+            [JsonProperty("timezone", NullValueHandling = NullValueHandling.Ignore)]
+            public string Timezone {get; private set;}
+            public InsightsQueryRequestProperties() { }
+            public class Builder
+            {
+                private InsightsQueryRequestProperties _insightsQueryRequestProperties = new InsightsQueryRequestProperties();
+                public Builder()
+                {
+                }
+                public Builder WithTimezone(string timezone)
+                {
+                    _insightsQueryRequestProperties.Timezone= timezone;
+                    return this;
+                }
+                public InsightsQueryRequestProperties Build()
+                {
+                    return _insightsQueryRequestProperties;
+                }
+            }
+        }
         public class InsightsQueryRequest
         {
             [JsonProperty("query", NullValueHandling = NullValueHandling.Ignore)]
             public QueryDefinition Query {get; private set;}
             [JsonProperty("domain", NullValueHandling = NullValueHandling.Ignore)]
             public string Domain {get; private set;}
+            [JsonProperty("properties", NullValueHandling = NullValueHandling.Ignore)]
+            public InsightsQueryRequestProperties Properties {get; private set;}
             public InsightsQueryRequest() { }
             public class Builder
             {
@@ -255,6 +279,11 @@ public class QueryCreateResource : Resource
                 public Builder WithDomain(string domain)
                 {
                     _insightsQueryRequest.Domain= domain;
+                    return this;
+                }
+                public Builder WithProperties(InsightsQueryRequestProperties properties)
+                {
+                    _insightsQueryRequest.Properties= properties;
                     return this;
                 }
                 public InsightsQueryRequest Build()

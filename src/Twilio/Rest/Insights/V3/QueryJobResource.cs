@@ -62,6 +62,62 @@ public class QueryJobCreateResource : Resource
         }
     }
 }
+        public class QueryJobDeleteResource : Resource
+{
+        ///<summary> The unique identifier for the asynchronous query operation, in TTID format. </summary> 
+        [JsonProperty("operationId")]
+            public string OperationId { get; private set;}
+
+        
+        [JsonProperty("status")]
+            public QueryJobResource.LongRunningOperationStatus Status { get; private set;}
+
+        ///<summary> The createdAt </summary> 
+        [JsonProperty("createdAt")]
+            public DateTime? CreatedAt { get; private set;}
+
+        ///<summary> The statusUrl </summary> 
+        [JsonProperty("statusUrl")]
+            public Uri StatusUrl { get; private set; }
+
+        ///<summary> The time when the operation reached a terminal state (CANCELLED, COMPLETED, or FAILED), in RFC 3339 UTC format. Null while the operation is still PENDING or RUNNING. </summary> 
+        [JsonProperty("completedAt")]
+            public DateTime? CompletedAt { get; private set; }
+
+        ///<summary> The error details, present only when status is FAILED. </summary> 
+        [JsonProperty("error")]
+            public QueryJobResource.OperationError Error { get; private set; }
+
+        ///<summary> The URL to retrieve query results, present only when status is COMPLETED. Supports pagination via the pageSize and pageToken query parameters.  </summary> 
+        [JsonProperty("resultUrl")]
+            public Uri ResultUrl { get; private set; }
+
+        ///<summary> The identifier of the results resource, present only when status is COMPLETED. Equal to operationId, since results are keyed by the operation ID.  </summary> 
+        [JsonProperty("resultId")]
+            public string ResultId { get; private set; }
+
+        ///<summary> The duration for how long results are retained, in ISO 8601 format. </summary> 
+        [JsonProperty("resultRetentionPeriod")]
+            public string ResultRetentionPeriod { get; private set; }
+
+
+    public static QueryJobDeleteResource FromJson(string json) {
+        try {
+            return JsonConvert.DeserializeObject<QueryJobDeleteResource>(json);
+        }
+        catch (JsonException e) {
+            throw new ApiException(e.Message, e);
+        }
+    }
+    public static string ToJson(object model) {
+        try {
+            return JsonConvert.SerializeObject(model);
+        }
+        catch (JsonException e) {
+            throw new ApiException(e.Message, e);
+        }
+    }
+}
         public class QueryJobFetchResource : Resource
 {
         ///<summary> The unique identifier for the asynchronous query operation, in TTID format. </summary> 
@@ -318,12 +374,36 @@ public class QueryJobCreateResource : Resource
                 }
             }
         }
+        public class InsightsQueryRequestProperties
+        {
+            [JsonProperty("timezone", NullValueHandling = NullValueHandling.Ignore)]
+            public string Timezone {get; private set;}
+            public InsightsQueryRequestProperties() { }
+            public class Builder
+            {
+                private InsightsQueryRequestProperties _insightsQueryRequestProperties = new InsightsQueryRequestProperties();
+                public Builder()
+                {
+                }
+                public Builder WithTimezone(string timezone)
+                {
+                    _insightsQueryRequestProperties.Timezone= timezone;
+                    return this;
+                }
+                public InsightsQueryRequestProperties Build()
+                {
+                    return _insightsQueryRequestProperties;
+                }
+            }
+        }
         public class InsightsQueryRequest
         {
             [JsonProperty("query", NullValueHandling = NullValueHandling.Ignore)]
             public QueryDefinition Query {get; private set;}
             [JsonProperty("domain", NullValueHandling = NullValueHandling.Ignore)]
             public string Domain {get; private set;}
+            [JsonProperty("properties", NullValueHandling = NullValueHandling.Ignore)]
+            public InsightsQueryRequestProperties Properties {get; private set;}
             public InsightsQueryRequest() { }
             public class Builder
             {
@@ -339,6 +419,11 @@ public class QueryJobCreateResource : Resource
                 public Builder WithDomain(string domain)
                 {
                     _insightsQueryRequest.Domain= domain;
+                    return this;
+                }
+                public Builder WithProperties(InsightsQueryRequestProperties properties)
+                {
+                    _insightsQueryRequest.Properties= properties;
                     return this;
                 }
                 public InsightsQueryRequest Build()
@@ -548,6 +633,111 @@ public class QueryJobCreateResource : Resource
         {
         var options = new CreateQueryJobOptions(insightsQueryRequest){  IdempotencyKey = idempotencyKey };
         return await CreateWithHeadersAsync(options, client);
+        }
+        #endif
+            
+        /// <summary> Request cancellation of a PENDING or RUNNING asynchronous query operation. Returns 200 OK with the operation's current status. The client should poll the status endpoint to confirm the terminal CANCELLED state.  </summary>
+        /// <param name="options"> Delete QueryJob parameters </param>
+        /// <param name="client"> Client to make requests to Twilio </param>
+        /// <returns> A single instance of QueryJob </returns>
+        private static Request BuildDeleteRequest(DeleteQueryJobOptions options, ITwilioRestClient client)
+        {
+            
+            string path = "/v3/InsightsDomains/Conversations/QueryJobs/{operationId}";
+
+            string PathOperationId = options.PathOperationId.ToString();
+            path = path.Replace("{"+"operationId"+"}", PathOperationId);
+
+            return new Request(
+                HttpMethod.Delete,
+                Rest.Domain.Insights,
+                path,
+                queryParams: options.GetParams(),
+                headerParams: null
+            );
+        }
+
+        /// <summary> Request cancellation of a PENDING or RUNNING asynchronous query operation. Returns 200 OK with the operation's current status. The client should poll the status endpoint to confirm the terminal CANCELLED state.  </summary>
+        /// <param name="options"> Delete QueryJob parameters </param>
+        /// <param name="client"> Client to make requests to Twilio </param>
+        /// <returns> A single instance of QueryJob </returns>
+        public static QueryJobDeleteResource Delete(DeleteQueryJobOptions options, ITwilioRestClient client = null)
+        {
+            client = client ?? TwilioClient.GetRestClient();
+            var response = client.Request(BuildDeleteRequest(options, client));
+         return QueryJobDeleteResource.FromJson(response.Content); 
+        
+           
+        }
+
+        #if !NET35
+        /// <summary> Request cancellation of a PENDING or RUNNING asynchronous query operation. Returns 200 OK with the operation's current status. The client should poll the status endpoint to confirm the terminal CANCELLED state.  </summary>
+        /// <param name="options"> Delete QueryJob parameters </param>
+        /// <param name="client"> Client to make requests to Twilio </param>
+        /// <returns> Task that resolves to A single instance of QueryJob </returns>
+        public static async System.Threading.Tasks.Task<QueryJobDeleteResource> DeleteAsync(DeleteQueryJobOptions options,
+                                                                        ITwilioRestClient client = null)
+        {
+            client = client ?? TwilioClient.GetRestClient();
+            var response = await client.RequestAsync(BuildDeleteRequest(options, client));
+         return QueryJobDeleteResource.FromJson(response.Content); 
+        
+        }
+        #endif
+
+        /// <summary> Request cancellation of a PENDING or RUNNING asynchronous query operation. Returns 200 OK with the operation's current status. The client should poll the status endpoint to confirm the terminal CANCELLED state.  </summary>
+        /// <param name="pathOperationId"> The unique identifier for the asynchronous query operation, in TTID format. </param>
+        /// <param name="client"> Client to make requests to Twilio </param>
+        /// <returns> A single instance of QueryJob </returns>
+        public static QueryJobDeleteResource Delete(string pathOperationId, ITwilioRestClient client = null)
+        {
+            var options = new DeleteQueryJobOptions(pathOperationId)     ;
+            return Delete(options, client);
+        }
+
+        #if !NET35
+        /// <summary> Request cancellation of a PENDING or RUNNING asynchronous query operation. Returns 200 OK with the operation's current status. The client should poll the status endpoint to confirm the terminal CANCELLED state.  </summary>
+        /// <param name="pathOperationId"> The unique identifier for the asynchronous query operation, in TTID format. </param>
+        /// <param name="client"> Client to make requests to Twilio </param>
+        /// <returns> Task that resolves to A single instance of QueryJob </returns>
+        public static async System.Threading.Tasks.Task<QueryJobDeleteResource> DeleteAsync(string pathOperationId, ITwilioRestClient client = null)
+        {
+            var options = new DeleteQueryJobOptions(pathOperationId) ;
+            return await DeleteAsync(options, client);
+        }
+        #endif
+
+        public static TwilioResponse<QueryJobDeleteResource> DeleteWithHeaders(DeleteQueryJobOptions options, ITwilioRestClient client = null)
+        {
+            client = client ?? TwilioClient.GetRestClient();
+            var response = client.Request(BuildDeleteRequest(options, client));
+         var success = QueryJobDeleteResource.FromJson(response.Content); 
+        
+            return new TwilioResponse<QueryJobDeleteResource>(success, response.Headers, response.StatusCode);
+        }
+
+        #if !NET35
+        public static async System.Threading.Tasks.Task<TwilioResponse<QueryJobDeleteResource>> DeleteWithHeadersAsync(DeleteQueryJobOptions options, ITwilioRestClient client = null)
+        {
+            client = client ?? TwilioClient.GetRestClient();
+            var response = await client.RequestAsync(BuildDeleteRequest(options, client));
+         var success = QueryJobDeleteResource.FromJson(response.Content); 
+        
+            return new TwilioResponse<QueryJobDeleteResource>(success, response.Headers, response.StatusCode);
+        }
+        #endif
+
+        public static TwilioResponse<QueryJobDeleteResource> DeleteWithHeaders(string pathOperationId, ITwilioRestClient client = null)
+        {
+            var options = new DeleteQueryJobOptions(pathOperationId)     ;
+            return DeleteWithHeaders(options, client);
+        }
+
+        #if !NET35
+        public static async System.Threading.Tasks.Task<TwilioResponse<QueryJobDeleteResource>> DeleteWithHeadersAsync(string pathOperationId, ITwilioRestClient client = null)
+        {
+            var options = new DeleteQueryJobOptions(pathOperationId) ;
+            return await DeleteWithHeadersAsync(options, client);
         }
         #endif
             
