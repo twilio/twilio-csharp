@@ -137,6 +137,7 @@ namespace Twilio.Rest.Verify.V2.Service
         /// <param name="enableSnaClientToken"> An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification. </param>
         /// <param name="riskCheck">  </param>
         /// <param name="tags"> A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.** </param>
+        /// <param name="riskTelemetryId"> The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.** </param>
         /// <param name="client"> Client to make requests to Twilio </param>
         /// <returns> A single instance of Verification </returns>
         public static VerificationResource Create(
@@ -160,9 +161,10 @@ namespace Twilio.Rest.Verify.V2.Service
                                           bool? enableSnaClientToken = null,
                                           VerificationResource.RiskCheckEnum riskCheck = null,
                                           string tags = null,
+                                          string riskTelemetryId = null,
                                             ITwilioRestClient client = null)
         {
-            var options = new CreateVerificationOptions(pathServiceSid, to, channel){  CustomFriendlyName = customFriendlyName, CustomMessage = customMessage, SendDigits = sendDigits, Locale = locale, CustomCode = customCode, Amount = amount, Payee = payee, RateLimits = rateLimits, ChannelConfiguration = channelConfiguration, AppHash = appHash, TemplateSid = templateSid, TemplateCustomSubstitutions = templateCustomSubstitutions, Templates = templates, DeviceIp = deviceIp, EnableSnaClientToken = enableSnaClientToken, RiskCheck = riskCheck, Tags = tags };
+            var options = new CreateVerificationOptions(pathServiceSid, to, channel){  CustomFriendlyName = customFriendlyName, CustomMessage = customMessage, SendDigits = sendDigits, Locale = locale, CustomCode = customCode, Amount = amount, Payee = payee, RateLimits = rateLimits, ChannelConfiguration = channelConfiguration, AppHash = appHash, TemplateSid = templateSid, TemplateCustomSubstitutions = templateCustomSubstitutions, Templates = templates, DeviceIp = deviceIp, EnableSnaClientToken = enableSnaClientToken, RiskCheck = riskCheck, Tags = tags, RiskTelemetryId = riskTelemetryId };
             return Create(options, client);
         }
 
@@ -188,6 +190,7 @@ namespace Twilio.Rest.Verify.V2.Service
         /// <param name="enableSnaClientToken"> An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification. </param>
         /// <param name="riskCheck">  </param>
         /// <param name="tags"> A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.** </param>
+        /// <param name="riskTelemetryId"> The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.** </param>
         /// <param name="client"> Client to make requests to Twilio </param>
         /// <returns> Task that resolves to A single instance of Verification </returns>
         public static async System.Threading.Tasks.Task<VerificationResource> CreateAsync(
@@ -211,9 +214,10 @@ namespace Twilio.Rest.Verify.V2.Service
                                                                                   bool? enableSnaClientToken = null,
                                                                                   VerificationResource.RiskCheckEnum riskCheck = null,
                                                                                   string tags = null,
+                                                                                  string riskTelemetryId = null,
                                                                                     ITwilioRestClient client = null)
         {
-        var options = new CreateVerificationOptions(pathServiceSid, to, channel){  CustomFriendlyName = customFriendlyName, CustomMessage = customMessage, SendDigits = sendDigits, Locale = locale, CustomCode = customCode, Amount = amount, Payee = payee, RateLimits = rateLimits, ChannelConfiguration = channelConfiguration, AppHash = appHash, TemplateSid = templateSid, TemplateCustomSubstitutions = templateCustomSubstitutions, Templates = templates, DeviceIp = deviceIp, EnableSnaClientToken = enableSnaClientToken, RiskCheck = riskCheck, Tags = tags };
+        var options = new CreateVerificationOptions(pathServiceSid, to, channel){  CustomFriendlyName = customFriendlyName, CustomMessage = customMessage, SendDigits = sendDigits, Locale = locale, CustomCode = customCode, Amount = amount, Payee = payee, RateLimits = rateLimits, ChannelConfiguration = channelConfiguration, AppHash = appHash, TemplateSid = templateSid, TemplateCustomSubstitutions = templateCustomSubstitutions, Templates = templates, DeviceIp = deviceIp, EnableSnaClientToken = enableSnaClientToken, RiskCheck = riskCheck, Tags = tags, RiskTelemetryId = riskTelemetryId };
             return await CreateAsync(options, client);
         }
         #endif
@@ -258,9 +262,10 @@ namespace Twilio.Rest.Verify.V2.Service
             bool? enableSnaClientToken = null,
             VerificationResource.RiskCheckEnum riskCheck = null,
             string tags = null,
+            string riskTelemetryId = null,
         ITwilioRestClient client = null)
         {
-        var options = new CreateVerificationOptions(pathServiceSid, to, channel){  CustomFriendlyName = customFriendlyName, CustomMessage = customMessage, SendDigits = sendDigits, Locale = locale, CustomCode = customCode, Amount = amount, Payee = payee, RateLimits = rateLimits, ChannelConfiguration = channelConfiguration, AppHash = appHash, TemplateSid = templateSid, TemplateCustomSubstitutions = templateCustomSubstitutions, Templates = templates, DeviceIp = deviceIp, EnableSnaClientToken = enableSnaClientToken, RiskCheck = riskCheck, Tags = tags };
+        var options = new CreateVerificationOptions(pathServiceSid, to, channel){  CustomFriendlyName = customFriendlyName, CustomMessage = customMessage, SendDigits = sendDigits, Locale = locale, CustomCode = customCode, Amount = amount, Payee = payee, RateLimits = rateLimits, ChannelConfiguration = channelConfiguration, AppHash = appHash, TemplateSid = templateSid, TemplateCustomSubstitutions = templateCustomSubstitutions, Templates = templates, DeviceIp = deviceIp, EnableSnaClientToken = enableSnaClientToken, RiskCheck = riskCheck, Tags = tags, RiskTelemetryId = riskTelemetryId };
         return CreateWithHeaders(options, client);
         }
 
@@ -286,9 +291,10 @@ namespace Twilio.Rest.Verify.V2.Service
             bool? enableSnaClientToken = null,
             VerificationResource.RiskCheckEnum riskCheck = null,
             string tags = null,
+            string riskTelemetryId = null,
         ITwilioRestClient client = null)
         {
-        var options = new CreateVerificationOptions(pathServiceSid, to, channel){  CustomFriendlyName = customFriendlyName, CustomMessage = customMessage, SendDigits = sendDigits, Locale = locale, CustomCode = customCode, Amount = amount, Payee = payee, RateLimits = rateLimits, ChannelConfiguration = channelConfiguration, AppHash = appHash, TemplateSid = templateSid, TemplateCustomSubstitutions = templateCustomSubstitutions, Templates = templates, DeviceIp = deviceIp, EnableSnaClientToken = enableSnaClientToken, RiskCheck = riskCheck, Tags = tags };
+        var options = new CreateVerificationOptions(pathServiceSid, to, channel){  CustomFriendlyName = customFriendlyName, CustomMessage = customMessage, SendDigits = sendDigits, Locale = locale, CustomCode = customCode, Amount = amount, Payee = payee, RateLimits = rateLimits, ChannelConfiguration = channelConfiguration, AppHash = appHash, TemplateSid = templateSid, TemplateCustomSubstitutions = templateCustomSubstitutions, Templates = templates, DeviceIp = deviceIp, EnableSnaClientToken = enableSnaClientToken, RiskCheck = riskCheck, Tags = tags, RiskTelemetryId = riskTelemetryId };
         return await CreateWithHeadersAsync(options, client);
         }
         #endif
@@ -606,6 +612,10 @@ namespace Twilio.Rest.Verify.V2.Service
         ///<summary> The set of fields used for a silent network auth (`sna`) verification. Contains a single field with the URL to be invoked to verify the phone number. </summary> 
         [JsonProperty("sna")]
         public object Sna { get; private set; }
+
+        ///<summary> The outcome of the device risk evaluation requested with `Risk.TelemetryId`. Can be: `allow`, `block`, `unavailable` (the risk engine could not be reached in time) or `error` (the risk engine returned an error). Whether a `block` is enforced depends on the service configuration: in log only mode it is recorded and the verification proceeds; when enforced, no verification is created and create returns a 403. Omitted when no evaluation was attempted, either because `Risk.TelemetryId` was not provided or because the account is not enabled for device risk evaluation. </summary> 
+        [JsonProperty("risk_response")]
+        public string RiskResponse { get; private set; }
 
         ///<summary> The absolute URL of the Verification resource. </summary> 
         [JsonProperty("url")]

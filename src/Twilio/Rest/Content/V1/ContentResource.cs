@@ -376,6 +376,22 @@ namespace Twilio.Rest.Content.V1
             public ContentResource.WebviewSizeType WebviewSize {get; private set;}
             [JsonProperty("digitable_line", NullValueHandling = NullValueHandling.Ignore)]
             public string DigitableLine {get; private set;}
+            [JsonProperty("latitude", NullValueHandling = NullValueHandling.Ignore)]
+            public string Latitude {get; private set;}
+            [JsonProperty("longitude", NullValueHandling = NullValueHandling.Ignore)]
+            public string Longitude {get; private set;}
+            [JsonProperty("label", NullValueHandling = NullValueHandling.Ignore)]
+            public string Label {get; private set;}
+            [JsonProperty("startTime", NullValueHandling = NullValueHandling.Ignore)]
+            public string StartTime {get; private set;}
+            [JsonProperty("endTime", NullValueHandling = NullValueHandling.Ignore)]
+            public string EndTime {get; private set;}
+            [JsonProperty("eventTitle", NullValueHandling = NullValueHandling.Ignore)]
+            public string EventTitle {get; private set;}
+            [JsonProperty("eventDescription", NullValueHandling = NullValueHandling.Ignore)]
+            public string EventDescription {get; private set;}
+            [JsonProperty("fallbackURL", NullValueHandling = NullValueHandling.Ignore)]
+            public string FallbackURL {get; private set;}
             public CardAction() { }
             public class Builder
             {
@@ -421,6 +437,46 @@ namespace Twilio.Rest.Content.V1
                 public Builder WithDigitableLine(string digitableLine)
                 {
                     _cardAction.DigitableLine= digitableLine;
+                    return this;
+                }
+                public Builder WithLatitude(string latitude)
+                {
+                    _cardAction.Latitude= latitude;
+                    return this;
+                }
+                public Builder WithLongitude(string longitude)
+                {
+                    _cardAction.Longitude= longitude;
+                    return this;
+                }
+                public Builder WithLabel(string label)
+                {
+                    _cardAction.Label= label;
+                    return this;
+                }
+                public Builder WithStartTime(string startTime)
+                {
+                    _cardAction.StartTime= startTime;
+                    return this;
+                }
+                public Builder WithEndTime(string endTime)
+                {
+                    _cardAction.EndTime= endTime;
+                    return this;
+                }
+                public Builder WithEventTitle(string eventTitle)
+                {
+                    _cardAction.EventTitle= eventTitle;
+                    return this;
+                }
+                public Builder WithEventDescription(string eventDescription)
+                {
+                    _cardAction.EventDescription= eventDescription;
+                    return this;
+                }
+                public Builder WithFallbackURL(string fallbackURL)
+                {
+                    _cardAction.FallbackURL= fallbackURL;
                     return this;
                 }
                 public CardAction Build()
@@ -1312,6 +1368,9 @@ namespace Twilio.Rest.Content.V1
             public static readonly CardActionType Pix = new CardActionType("PIX");
             public static readonly CardActionType Boleto = new CardActionType("BOLETO");
             public static readonly CardActionType PaymentLink = new CardActionType("PAYMENT_LINK");
+            public static readonly CardActionType RequestLocation = new CardActionType("REQUEST_LOCATION");
+            public static readonly CardActionType ViewLocation = new CardActionType("VIEW_LOCATION");
+            public static readonly CardActionType CalendarEvent = new CardActionType("CALENDAR_EVENT");
 
         }
         [JsonConverter(typeof(StringEnumConverter))]

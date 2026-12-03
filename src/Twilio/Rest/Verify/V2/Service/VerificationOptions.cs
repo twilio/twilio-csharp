@@ -88,6 +88,9 @@ namespace Twilio.Rest.Verify.V2.Service
         ///<summary> A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.** </summary> 
         public string Tags { get; set; }
 
+        ///<summary> The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.** </summary> 
+        public string RiskTelemetryId { get; set; }
+
 
         /// <summary> Construct a new CreateVerificationOptions </summary>
         /// <param name="pathServiceSid"> The SID of the verification [Service](https://www.twilio.com/docs/verify/api/service) to create the resource under. </param>
@@ -181,6 +184,10 @@ namespace Twilio.Rest.Verify.V2.Service
             if (Tags != null)
             {
                 p.Add(new KeyValuePair<string, string>("Tags", Tags));
+            }
+            if (RiskTelemetryId != null)
+            {
+                p.Add(new KeyValuePair<string, string>("Risk.TelemetryId", RiskTelemetryId));
             }
             return p;
         }

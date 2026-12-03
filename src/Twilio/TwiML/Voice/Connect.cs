@@ -310,6 +310,7 @@ namespace Twilio.TwiML.Voice
         /// <param name="conversationId"> The ID of the Conversation </param>
         /// <param name="conversationConfiguration"> The ID or the unique name of the Conversation configuration to be used
         ///                                 </param>
+        /// <param name="turnMinSilence"> Minimum duration of silence that indicates the end of a turn </param>
         public Connect ConversationRelay(string url = null,
                                          string language = null,
                                          string ttsLanguage = null,
@@ -348,7 +349,8 @@ namespace Twilio.TwiML.Voice
                                          bool? echoPromptFiltering = null,
                                          bool? turnDetection = null,
                                          string conversationId = null,
-                                         string conversationConfiguration = null)
+                                         string conversationConfiguration = null,
+                                         string turnMinSilence = null)
         {
             var newChild = new ConversationRelay(
                 url,
@@ -389,7 +391,8 @@ namespace Twilio.TwiML.Voice
                 echoPromptFiltering,
                 turnDetection,
                 conversationId,
-                conversationConfiguration
+                conversationConfiguration,
+                turnMinSilence
             );
             this.Append(newChild);
             return this;

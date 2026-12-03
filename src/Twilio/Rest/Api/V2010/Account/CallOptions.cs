@@ -97,6 +97,9 @@ namespace Twilio.Rest.Api.V2010.Account
         ///<summary> The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`. </summary> 
         public string CallerId { get; set; }
 
+        ///<summary> The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error. </summary> 
+        public string CallerDisplayName { get; set; }
+
         ///<summary> The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400. </summary> 
         public int? MachineDetectionSpeechThreshold { get; set; }
 
@@ -250,6 +253,10 @@ namespace Twilio.Rest.Api.V2010.Account
             if (CallerId != null)
             {
                 p.Add(new KeyValuePair<string, string>("CallerId", CallerId));
+            }
+            if (CallerDisplayName != null)
+            {
+                p.Add(new KeyValuePair<string, string>("CallerDisplayName", CallerDisplayName));
             }
             if (MachineDetectionSpeechThreshold != null)
             {

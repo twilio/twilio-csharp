@@ -59,6 +59,7 @@ namespace Twilio.TwiML
         /// <param name="hangupOnStar"> Hangup call on star press </param>
         /// <param name="timeLimit"> Max time length </param>
         /// <param name="callerId"> Caller ID to display </param>
+        /// <param name="callerDisplayName"> Display name to show in the SIP From header </param>
         /// <param name="record"> Record the call </param>
         /// <param name="trim"> Trim the recording </param>
         /// <param name="recordingStatusCallback"> Recording status callback URL </param>
@@ -83,6 +84,7 @@ namespace Twilio.TwiML
                                   bool? hangupOnStar = null,
                                   int? timeLimit = null,
                                   string callerId = null,
+                                  string callerDisplayName = null,
                                   Dial.RecordEnum record = null,
                                   Dial.TrimEnum trim = null,
                                   Uri recordingStatusCallback = null,
@@ -106,6 +108,7 @@ namespace Twilio.TwiML
                 hangupOnStar,
                 timeLimit,
                 callerId,
+                callerDisplayName,
                 record,
                 trim,
                 recordingStatusCallback,
