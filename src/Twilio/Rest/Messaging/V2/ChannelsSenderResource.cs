@@ -44,6 +44,8 @@ namespace Twilio.Rest.Messaging.V2
             [JsonConverter(typeof(StringEnumConverter))]
             [JsonProperty("account_type", NullValueHandling = NullValueHandling.Ignore)]
             public ChannelsSenderResource.AccountTypeEnum AccountType {get; private set;}
+            [JsonProperty("user_access_token", NullValueHandling = NullValueHandling.Ignore)]
+            public string UserAccessToken {get; private set;}
             public MessagingV2ChannelsSenderConfiguration() { }
             public class Builder
             {
@@ -74,6 +76,11 @@ namespace Twilio.Rest.Messaging.V2
                 public Builder WithAccountType(ChannelsSenderResource.AccountTypeEnum accountType)
                 {
                     _messagingV2ChannelsSenderConfiguration.AccountType= accountType;
+                    return this;
+                }
+                public Builder WithUserAccessToken(string userAccessToken)
+                {
+                    _messagingV2ChannelsSenderConfiguration.UserAccessToken= userAccessToken;
                     return this;
                 }
                 public MessagingV2ChannelsSenderConfiguration Build()

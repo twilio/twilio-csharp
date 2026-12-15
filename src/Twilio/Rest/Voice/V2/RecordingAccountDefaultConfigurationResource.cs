@@ -144,6 +144,43 @@ namespace Twilio.Rest.Voice.V2
                 }
             }
         }
+        public class VoiceV2ConfigurationRecordingMediaTransformation
+        {
+            [JsonConverter(typeof(StringEnumConverter))]
+            [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
+            public RecordingAccountDefaultConfigurationResource.TypeEnum Type {get; private set;}
+            [JsonProperty("mediaTransformationId", NullValueHandling = NullValueHandling.Ignore)]
+            public string MediaTransformationId {get; private set;}
+            [JsonProperty("description", NullValueHandling = NullValueHandling.Ignore)]
+            public string Description {get; private set;}
+            public VoiceV2ConfigurationRecordingMediaTransformation() { }
+            public class Builder
+            {
+                private VoiceV2ConfigurationRecordingMediaTransformation _voiceV2ConfigurationRecordingMediaTransformation = new VoiceV2ConfigurationRecordingMediaTransformation();
+                public Builder()
+                {
+                }
+                public Builder WithType(RecordingAccountDefaultConfigurationResource.TypeEnum type)
+                {
+                    _voiceV2ConfigurationRecordingMediaTransformation.Type= type;
+                    return this;
+                }
+                public Builder WithMediaTransformationId(string mediaTransformationId)
+                {
+                    _voiceV2ConfigurationRecordingMediaTransformation.MediaTransformationId= mediaTransformationId;
+                    return this;
+                }
+                public Builder WithDescription(string description)
+                {
+                    _voiceV2ConfigurationRecordingMediaTransformation.Description= description;
+                    return this;
+                }
+                public VoiceV2ConfigurationRecordingMediaTransformation Build()
+                {
+                    return _voiceV2ConfigurationRecordingMediaTransformation;
+                }
+            }
+        }
         public class VoiceV2ConfigurationRecordingConfiguration
         {
             [JsonConverter(typeof(StringEnumConverter))]
@@ -157,6 +194,8 @@ namespace Twilio.Rest.Voice.V2
             public VoiceV2ConfigurationRecordingStatusCallback ConferenceRecordingStatusCallback {get; private set;}
             [JsonProperty("features", NullValueHandling = NullValueHandling.Ignore)]
             public List<VoiceV2ConfigurationRecordingFeature> Features {get; private set;}
+            [JsonProperty("mediaTransformations", NullValueHandling = NullValueHandling.Ignore)]
+            public List<VoiceV2ConfigurationRecordingMediaTransformation> MediaTransformations {get; private set;}
             public VoiceV2ConfigurationRecordingConfiguration() { }
             public class Builder
             {
@@ -187,6 +226,11 @@ namespace Twilio.Rest.Voice.V2
                 public Builder WithFeatures(List<VoiceV2ConfigurationRecordingFeature> features)
                 {
                     _voiceV2ConfigurationRecordingConfiguration.Features= features;
+                    return this;
+                }
+                public Builder WithMediaTransformations(List<VoiceV2ConfigurationRecordingMediaTransformation> mediaTransformations)
+                {
+                    _voiceV2ConfigurationRecordingConfiguration.MediaTransformations= mediaTransformations;
                     return this;
                 }
                 public VoiceV2ConfigurationRecordingConfiguration Build()
@@ -302,7 +346,7 @@ namespace Twilio.Rest.Voice.V2
             {
                 return new TypeEnum(value);
             }
-            public static readonly TypeEnum Transcriptionconfiguration = new TypeEnum("transcriptionConfiguration");
+            public static readonly TypeEnum Redactionconfiguration = new TypeEnum("redactionConfiguration");
 
         }
         [JsonConverter(typeof(StringEnumConverter))]
