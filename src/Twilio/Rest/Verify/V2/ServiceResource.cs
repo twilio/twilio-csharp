@@ -30,6 +30,42 @@ namespace Twilio.Rest.Verify.V2
     public class ServiceResource : Resource
     {
     
+        public class VerifyV2ServiceEmail
+        {
+            [JsonProperty("from", NullValueHandling = NullValueHandling.Ignore)]
+            public string From {get; private set;}
+            [JsonProperty("from_name", NullValueHandling = NullValueHandling.Ignore)]
+            public string FromName {get; private set;}
+            [JsonProperty("template_id", NullValueHandling = NullValueHandling.Ignore)]
+            public string TemplateId {get; private set;}
+            public VerifyV2ServiceEmail() { }
+            public class Builder
+            {
+                private VerifyV2ServiceEmail _verifyV2ServiceEmail = new VerifyV2ServiceEmail();
+                public Builder()
+                {
+                }
+                public Builder WithFrom(string from)
+                {
+                    _verifyV2ServiceEmail.From= from;
+                    return this;
+                }
+                public Builder WithFromName(string fromName)
+                {
+                    _verifyV2ServiceEmail.FromName= fromName;
+                    return this;
+                }
+                public Builder WithTemplateId(string templateId)
+                {
+                    _verifyV2ServiceEmail.TemplateId= templateId;
+                    return this;
+                }
+                public VerifyV2ServiceEmail Build()
+                {
+                    return _verifyV2ServiceEmail;
+                }
+            }
+        }
 
     
 
@@ -100,6 +136,9 @@ namespace Twilio.Rest.Verify.V2
         /// <param name="passkeysAuthenticatorAttachment"> The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`. </param>
         /// <param name="passkeysDiscoverableCredentials"> Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </param>
         /// <param name="passkeysUserVerification"> The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </param>
+        /// <param name="emailFrom"> The email address to use as the sender of Verify emails for the service. </param>
+        /// <param name="emailFromName"> The name to display as the sender of Verify emails for the service. </param>
+        /// <param name="emailTemplateId"> The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels. </param>
         /// <param name="verifyEventSubscriptionEnabled"> Whether to allow verifications from the service to reach the stream-events sinks if configured </param>
         /// <param name="client"> Client to make requests to Twilio </param>
         /// <returns> A single instance of Service </returns>
@@ -129,10 +168,13 @@ namespace Twilio.Rest.Verify.V2
                                           string passkeysAuthenticatorAttachment = null,
                                           string passkeysDiscoverableCredentials = null,
                                           string passkeysUserVerification = null,
+                                          string emailFrom = null,
+                                          string emailFromName = null,
+                                          string emailTemplateId = null,
                                           bool? verifyEventSubscriptionEnabled = null,
                                             ITwilioRestClient client = null)
         {
-            var options = new CreateServiceOptions(friendlyName){  CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
+            var options = new CreateServiceOptions(friendlyName){  CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, EmailFrom = emailFrom, EmailFromName = emailFromName, EmailTemplateId = emailTemplateId, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
             return Create(options, client);
         }
 
@@ -163,6 +205,9 @@ namespace Twilio.Rest.Verify.V2
         /// <param name="passkeysAuthenticatorAttachment"> The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`. </param>
         /// <param name="passkeysDiscoverableCredentials"> Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </param>
         /// <param name="passkeysUserVerification"> The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </param>
+        /// <param name="emailFrom"> The email address to use as the sender of Verify emails for the service. </param>
+        /// <param name="emailFromName"> The name to display as the sender of Verify emails for the service. </param>
+        /// <param name="emailTemplateId"> The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels. </param>
         /// <param name="verifyEventSubscriptionEnabled"> Whether to allow verifications from the service to reach the stream-events sinks if configured </param>
         /// <param name="client"> Client to make requests to Twilio </param>
         /// <returns> Task that resolves to A single instance of Service </returns>
@@ -192,10 +237,13 @@ namespace Twilio.Rest.Verify.V2
                                                                                   string passkeysAuthenticatorAttachment = null,
                                                                                   string passkeysDiscoverableCredentials = null,
                                                                                   string passkeysUserVerification = null,
+                                                                                  string emailFrom = null,
+                                                                                  string emailFromName = null,
+                                                                                  string emailTemplateId = null,
                                                                                   bool? verifyEventSubscriptionEnabled = null,
                                                                                     ITwilioRestClient client = null)
         {
-        var options = new CreateServiceOptions(friendlyName){  CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
+        var options = new CreateServiceOptions(friendlyName){  CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, EmailFrom = emailFrom, EmailFromName = emailFromName, EmailTemplateId = emailTemplateId, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
             return await CreateAsync(options, client);
         }
         #endif
@@ -245,10 +293,13 @@ namespace Twilio.Rest.Verify.V2
             string passkeysAuthenticatorAttachment = null,
             string passkeysDiscoverableCredentials = null,
             string passkeysUserVerification = null,
+            string emailFrom = null,
+            string emailFromName = null,
+            string emailTemplateId = null,
             bool? verifyEventSubscriptionEnabled = null,
         ITwilioRestClient client = null)
         {
-        var options = new CreateServiceOptions(friendlyName){  CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
+        var options = new CreateServiceOptions(friendlyName){  CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, EmailFrom = emailFrom, EmailFromName = emailFromName, EmailTemplateId = emailTemplateId, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
         return CreateWithHeaders(options, client);
         }
 
@@ -279,10 +330,13 @@ namespace Twilio.Rest.Verify.V2
             string passkeysAuthenticatorAttachment = null,
             string passkeysDiscoverableCredentials = null,
             string passkeysUserVerification = null,
+            string emailFrom = null,
+            string emailFromName = null,
+            string emailTemplateId = null,
             bool? verifyEventSubscriptionEnabled = null,
         ITwilioRestClient client = null)
         {
-        var options = new CreateServiceOptions(friendlyName){  CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
+        var options = new CreateServiceOptions(friendlyName){  CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, EmailFrom = emailFrom, EmailFromName = emailFromName, EmailTemplateId = emailTemplateId, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
         return await CreateWithHeadersAsync(options, client);
         }
         #endif
@@ -708,6 +762,9 @@ namespace Twilio.Rest.Verify.V2
         /// <param name="passkeysAuthenticatorAttachment"> The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`. </param>
         /// <param name="passkeysDiscoverableCredentials"> Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </param>
         /// <param name="passkeysUserVerification"> The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </param>
+        /// <param name="emailFrom"> The email address to use as the sender of Verify emails for the service. </param>
+        /// <param name="emailFromName"> The name to display as the sender of Verify emails for the service. </param>
+        /// <param name="emailTemplateId"> The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels. </param>
         /// <param name="verifyEventSubscriptionEnabled"> Whether to allow verifications from the service to reach the stream-events sinks if configured </param>
         /// <param name="client"> Client to make requests to Twilio </param>
         /// <returns> A single instance of Service </returns>
@@ -738,10 +795,13 @@ namespace Twilio.Rest.Verify.V2
                                           string passkeysAuthenticatorAttachment = null,
                                           string passkeysDiscoverableCredentials = null,
                                           string passkeysUserVerification = null,
+                                          string emailFrom = null,
+                                          string emailFromName = null,
+                                          string emailTemplateId = null,
                                           bool? verifyEventSubscriptionEnabled = null,
                                             ITwilioRestClient client = null)
         {
-            var options = new UpdateServiceOptions(pathSid){ FriendlyName = friendlyName, CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
+            var options = new UpdateServiceOptions(pathSid){ FriendlyName = friendlyName, CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, EmailFrom = emailFrom, EmailFromName = emailFromName, EmailTemplateId = emailTemplateId, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
             return Update(options, client);
         }
 
@@ -773,6 +833,9 @@ namespace Twilio.Rest.Verify.V2
         /// <param name="passkeysAuthenticatorAttachment"> The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`. </param>
         /// <param name="passkeysDiscoverableCredentials"> Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </param>
         /// <param name="passkeysUserVerification"> The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </param>
+        /// <param name="emailFrom"> The email address to use as the sender of Verify emails for the service. </param>
+        /// <param name="emailFromName"> The name to display as the sender of Verify emails for the service. </param>
+        /// <param name="emailTemplateId"> The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels. </param>
         /// <param name="verifyEventSubscriptionEnabled"> Whether to allow verifications from the service to reach the stream-events sinks if configured </param>
         /// <param name="client"> Client to make requests to Twilio </param>
         /// <returns> Task that resolves to A single instance of Service </returns>
@@ -803,10 +866,13 @@ namespace Twilio.Rest.Verify.V2
                                                                               string passkeysAuthenticatorAttachment = null,
                                                                               string passkeysDiscoverableCredentials = null,
                                                                               string passkeysUserVerification = null,
+                                                                              string emailFrom = null,
+                                                                              string emailFromName = null,
+                                                                              string emailTemplateId = null,
                                                                               bool? verifyEventSubscriptionEnabled = null,
                                                                                 ITwilioRestClient client = null)
         {
-            var options = new UpdateServiceOptions(pathSid){ FriendlyName = friendlyName, CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
+            var options = new UpdateServiceOptions(pathSid){ FriendlyName = friendlyName, CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, EmailFrom = emailFrom, EmailFromName = emailFromName, EmailTemplateId = emailTemplateId, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
             return await UpdateAsync(options, client);
         }
         #endif
@@ -857,10 +923,13 @@ namespace Twilio.Rest.Verify.V2
             string passkeysAuthenticatorAttachment = null,
             string passkeysDiscoverableCredentials = null,
             string passkeysUserVerification = null,
+            string emailFrom = null,
+            string emailFromName = null,
+            string emailTemplateId = null,
             bool? verifyEventSubscriptionEnabled = null,
         ITwilioRestClient client = null)
         {
-            var options = new UpdateServiceOptions(pathSid){ FriendlyName = friendlyName, CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
+            var options = new UpdateServiceOptions(pathSid){ FriendlyName = friendlyName, CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, EmailFrom = emailFrom, EmailFromName = emailFromName, EmailTemplateId = emailTemplateId, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
             return UpdateWithHeaders(options, client);
         }
 
@@ -892,10 +961,13 @@ namespace Twilio.Rest.Verify.V2
             string passkeysAuthenticatorAttachment = null,
             string passkeysDiscoverableCredentials = null,
             string passkeysUserVerification = null,
+            string emailFrom = null,
+            string emailFromName = null,
+            string emailTemplateId = null,
             bool? verifyEventSubscriptionEnabled = null,
         ITwilioRestClient client = null)
         {
-            var options = new UpdateServiceOptions(pathSid){ FriendlyName = friendlyName, CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
+            var options = new UpdateServiceOptions(pathSid){ FriendlyName = friendlyName, CodeLength = codeLength, LookupEnabled = lookupEnabled, SkipSmsToLandlines = skipSmsToLandlines, DtmfInputRequired = dtmfInputRequired, TtsName = ttsName, Psd2Enabled = psd2Enabled, DoNotShareWarningEnabled = doNotShareWarningEnabled, CustomCodeEnabled = customCodeEnabled, PushIncludeDate = pushIncludeDate, PushApnCredentialSid = pushApnCredentialSid, PushFcmCredentialSid = pushFcmCredentialSid, TotpIssuer = totpIssuer, TotpTimeStep = totpTimeStep, TotpCodeLength = totpCodeLength, TotpSkew = totpSkew, DefaultTemplateSid = defaultTemplateSid, WhatsappMsgServiceSid = whatsappMsgServiceSid, WhatsappFrom = whatsappFrom, PasskeysRelyingPartyId = passkeysRelyingPartyId, PasskeysRelyingPartyName = passkeysRelyingPartyName, PasskeysRelyingPartyOrigins = passkeysRelyingPartyOrigins, PasskeysAuthenticatorAttachment = passkeysAuthenticatorAttachment, PasskeysDiscoverableCredentials = passkeysDiscoverableCredentials, PasskeysUserVerification = passkeysUserVerification, EmailFrom = emailFrom, EmailFromName = emailFromName, EmailTemplateId = emailTemplateId, VerifyEventSubscriptionEnabled = verifyEventSubscriptionEnabled };
             return await UpdateWithHeadersAsync(options, client);
         }
         #endif
@@ -998,6 +1070,10 @@ namespace Twilio.Rest.Verify.V2
         ///<summary> The passkeys </summary> 
         [JsonProperty("passkeys")]
         public object Passkeys { get; private set; }
+
+        ///<summary> The email </summary> 
+        [JsonProperty("email")]
+        public VerifyV2ServiceEmail Email { get; private set; }
 
         ///<summary> Whether to allow verifications from the service to reach the stream-events sinks if configured </summary> 
         [JsonProperty("verify_event_subscription_enabled")]

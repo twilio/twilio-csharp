@@ -104,7 +104,7 @@ public class StoreCreateResource : Resource
         [JsonProperty("description")]
             public string Description { get; private set; }
 
-        ///<summary> The ID of the associated intelligence service that was provisioned for memory extraction. </summary> 
+        ///<summary> Deprecated and always null. </summary> 
         [JsonProperty("intelligenceServiceId")]
             public string IntelligenceServiceId { get; private set;}
 

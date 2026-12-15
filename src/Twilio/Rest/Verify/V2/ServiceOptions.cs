@@ -103,6 +103,15 @@ namespace Twilio.Rest.Verify.V2
         ///<summary> The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </summary> 
         public string PasskeysUserVerification { get; set; }
 
+        ///<summary> The email address to use as the sender of Verify emails for the service. </summary> 
+        public string EmailFrom { get; set; }
+
+        ///<summary> The name to display as the sender of Verify emails for the service. </summary> 
+        public string EmailFromName { get; set; }
+
+        ///<summary> The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels. </summary> 
+        public string EmailTemplateId { get; set; }
+
         ///<summary> Whether to allow verifications from the service to reach the stream-events sinks if configured </summary> 
         public bool? VerifyEventSubscriptionEnabled { get; set; }
 
@@ -219,6 +228,18 @@ namespace Twilio.Rest.Verify.V2
             if (PasskeysUserVerification != null)
             {
                 p.Add(new KeyValuePair<string, string>("Passkeys.UserVerification", PasskeysUserVerification));
+            }
+            if (EmailFrom != null)
+            {
+                p.Add(new KeyValuePair<string, string>("Email.From", EmailFrom));
+            }
+            if (EmailFromName != null)
+            {
+                p.Add(new KeyValuePair<string, string>("Email.FromName", EmailFromName));
+            }
+            if (EmailTemplateId != null)
+            {
+                p.Add(new KeyValuePair<string, string>("Email.TemplateId", EmailTemplateId));
             }
             if (VerifyEventSubscriptionEnabled != null)
             {
@@ -397,6 +418,15 @@ namespace Twilio.Rest.Verify.V2
         ///<summary> The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`. </summary> 
         public string PasskeysUserVerification { get; set; }
 
+        ///<summary> The email address to use as the sender of Verify emails for the service. </summary> 
+        public string EmailFrom { get; set; }
+
+        ///<summary> The name to display as the sender of Verify emails for the service. </summary> 
+        public string EmailFromName { get; set; }
+
+        ///<summary> The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels. </summary> 
+        public string EmailTemplateId { get; set; }
+
         ///<summary> Whether to allow verifications from the service to reach the stream-events sinks if configured </summary> 
         public bool? VerifyEventSubscriptionEnabled { get; set; }
 
@@ -514,6 +544,18 @@ namespace Twilio.Rest.Verify.V2
             if (PasskeysUserVerification != null)
             {
                 p.Add(new KeyValuePair<string, string>("Passkeys.UserVerification", PasskeysUserVerification));
+            }
+            if (EmailFrom != null)
+            {
+                p.Add(new KeyValuePair<string, string>("Email.From", EmailFrom));
+            }
+            if (EmailFromName != null)
+            {
+                p.Add(new KeyValuePair<string, string>("Email.FromName", EmailFromName));
+            }
+            if (EmailTemplateId != null)
+            {
+                p.Add(new KeyValuePair<string, string>("Email.TemplateId", EmailTemplateId));
             }
             if (VerifyEventSubscriptionEnabled != null)
             {

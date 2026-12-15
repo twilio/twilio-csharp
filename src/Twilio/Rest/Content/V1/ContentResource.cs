@@ -937,6 +937,324 @@ namespace Twilio.Rest.Content.V1
                 }
             }
         }
+        public class PayPix
+        {
+            [JsonConverter(typeof(StringEnumConverter))]
+            [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
+            public ContentResource.TypeEnum Type {get; private set;}
+            [JsonProperty("code", NullValueHandling = NullValueHandling.Ignore)]
+            public string Code {get; private set;}
+            [JsonProperty("key", NullValueHandling = NullValueHandling.Ignore)]
+            public string Key {get; private set;}
+            [JsonProperty("key_type", NullValueHandling = NullValueHandling.Ignore)]
+            public string KeyType {get; private set;}
+            [JsonProperty("status", NullValueHandling = NullValueHandling.Ignore)]
+            public string Status {get; private set;}
+            public PayPix() { }
+            public class Builder
+            {
+                private PayPix _payPix = new PayPix();
+                public Builder()
+                {
+                }
+                public Builder WithType(ContentResource.TypeEnum type)
+                {
+                    _payPix.Type= type;
+                    return this;
+                }
+                public Builder WithCode(string code)
+                {
+                    _payPix.Code= code;
+                    return this;
+                }
+                public Builder WithKey(string key)
+                {
+                    _payPix.Key= key;
+                    return this;
+                }
+                public Builder WithKeyType(string keyType)
+                {
+                    _payPix.KeyType= keyType;
+                    return this;
+                }
+                public Builder WithStatus(string status)
+                {
+                    _payPix.Status= status;
+                    return this;
+                }
+                public PayPix Build()
+                {
+                    return _payPix;
+                }
+            }
+        }
+        public class PayBoleto
+        {
+            [JsonConverter(typeof(StringEnumConverter))]
+            [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
+            public ContentResource.TypeEnum Type {get; private set;}
+            [JsonProperty("digitable_line", NullValueHandling = NullValueHandling.Ignore)]
+            public string DigitableLine {get; private set;}
+            [JsonProperty("status", NullValueHandling = NullValueHandling.Ignore)]
+            public string Status {get; private set;}
+            public PayBoleto() { }
+            public class Builder
+            {
+                private PayBoleto _payBoleto = new PayBoleto();
+                public Builder()
+                {
+                }
+                public Builder WithType(ContentResource.TypeEnum type)
+                {
+                    _payBoleto.Type= type;
+                    return this;
+                }
+                public Builder WithDigitableLine(string digitableLine)
+                {
+                    _payBoleto.DigitableLine= digitableLine;
+                    return this;
+                }
+                public Builder WithStatus(string status)
+                {
+                    _payBoleto.Status= status;
+                    return this;
+                }
+                public PayBoleto Build()
+                {
+                    return _payBoleto;
+                }
+            }
+        }
+        public class PayPaymentLink
+        {
+            [JsonConverter(typeof(StringEnumConverter))]
+            [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
+            public ContentResource.TypeEnum Type {get; private set;}
+            [JsonProperty("uri", NullValueHandling = NullValueHandling.Ignore)]
+            public string Uri {get; private set;}
+            [JsonProperty("status", NullValueHandling = NullValueHandling.Ignore)]
+            public string Status {get; private set;}
+            public PayPaymentLink() { }
+            public class Builder
+            {
+                private PayPaymentLink _payPaymentLink = new PayPaymentLink();
+                public Builder()
+                {
+                }
+                public Builder WithType(ContentResource.TypeEnum type)
+                {
+                    _payPaymentLink.Type= type;
+                    return this;
+                }
+                public Builder WithUri(string uri)
+                {
+                    _payPaymentLink.Uri= uri;
+                    return this;
+                }
+                public Builder WithStatus(string status)
+                {
+                    _payPaymentLink.Status= status;
+                    return this;
+                }
+                public PayPaymentLink Build()
+                {
+                    return _payPaymentLink;
+                }
+            }
+        }
+        public class PayOffsiteCardPay
+        {
+            [JsonProperty("last_four_digits", NullValueHandling = NullValueHandling.Ignore)]
+            public string LastFourDigits {get; private set;}
+            [JsonProperty("credential_id", NullValueHandling = NullValueHandling.Ignore)]
+            public string CredentialId {get; private set;}
+            public PayOffsiteCardPay() { }
+            public class Builder
+            {
+                private PayOffsiteCardPay _payOffsiteCardPay = new PayOffsiteCardPay();
+                public Builder()
+                {
+                }
+                public Builder WithLastFourDigits(string lastFourDigits)
+                {
+                    _payOffsiteCardPay.LastFourDigits= lastFourDigits;
+                    return this;
+                }
+                public Builder WithCredentialId(string credentialId)
+                {
+                    _payOffsiteCardPay.CredentialId= credentialId;
+                    return this;
+                }
+                public PayOffsiteCardPay Build()
+                {
+                    return _payOffsiteCardPay;
+                }
+            }
+        }
+        public class PayPaymentOffsiteCard
+        {
+            [JsonConverter(typeof(StringEnumConverter))]
+            [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
+            public ContentResource.TypeEnum Type {get; private set;}
+            [JsonProperty("offsite_card_pay", NullValueHandling = NullValueHandling.Ignore)]
+            public PayOffsiteCardPay OffsiteCardPay {get; private set;}
+            public PayPaymentOffsiteCard() { }
+            public class Builder
+            {
+                private PayPaymentOffsiteCard _payPaymentOffsiteCard = new PayPaymentOffsiteCard();
+                public Builder()
+                {
+                }
+                public Builder WithType(ContentResource.TypeEnum type)
+                {
+                    _payPaymentOffsiteCard.Type= type;
+                    return this;
+                }
+                public Builder WithOffsiteCardPay(PayOffsiteCardPay offsiteCardPay)
+                {
+                    _payPaymentOffsiteCard.OffsiteCardPay= offsiteCardPay;
+                    return this;
+                }
+                public PayPaymentOffsiteCard Build()
+                {
+                    return _payPaymentOffsiteCard;
+                }
+            }
+        }
+        public class TwilioPay
+        {
+            [JsonProperty("payment_id", NullValueHandling = NullValueHandling.Ignore)]
+            public string PaymentId {get; private set;}
+            [JsonProperty("body", NullValueHandling = NullValueHandling.Ignore)]
+            public string Body {get; private set;}
+            [JsonProperty("merchant_name", NullValueHandling = NullValueHandling.Ignore)]
+            public string MerchantName {get; private set;}
+            [JsonProperty("country_code", NullValueHandling = NullValueHandling.Ignore)]
+            public string CountryCode {get; private set;}
+            [JsonProperty("currency_code", NullValueHandling = NullValueHandling.Ignore)]
+            public string CurrencyCode {get; private set;}
+            [JsonProperty("items", NullValueHandling = NullValueHandling.Ignore)]
+            public string Items {get; private set;}
+            [JsonProperty("total_amount", NullValueHandling = NullValueHandling.Ignore)]
+            public string TotalAmount {get; private set;}
+            [JsonProperty("merchant_identifier", NullValueHandling = NullValueHandling.Ignore)]
+            public string MerchantIdentifier {get; private set;}
+            [JsonProperty("payment_url", NullValueHandling = NullValueHandling.Ignore)]
+            public string PaymentUrl {get; private set;}
+            [JsonProperty("pix", NullValueHandling = NullValueHandling.Ignore)]
+            public PayPix Pix {get; private set;}
+            [JsonProperty("boleto", NullValueHandling = NullValueHandling.Ignore)]
+            public PayBoleto Boleto {get; private set;}
+            [JsonProperty("payment_link", NullValueHandling = NullValueHandling.Ignore)]
+            public PayPaymentLink PaymentLink {get; private set;}
+            [JsonProperty("payment_offsite_card", NullValueHandling = NullValueHandling.Ignore)]
+            public PayPaymentOffsiteCard PaymentOffsiteCard {get; private set;}
+            [JsonProperty("order_expiration", NullValueHandling = NullValueHandling.Ignore)]
+            public string OrderExpiration {get; private set;}
+            [JsonProperty("order_expiration_description", NullValueHandling = NullValueHandling.Ignore)]
+            public string OrderExpirationDescription {get; private set;}
+            [JsonProperty("subtotal_amount", NullValueHandling = NullValueHandling.Ignore)]
+            public string SubtotalAmount {get; private set;}
+            [JsonProperty("total_label", NullValueHandling = NullValueHandling.Ignore)]
+            public string TotalLabel {get; private set;}
+            public TwilioPay() { }
+            public class Builder
+            {
+                private TwilioPay _twilioPay = new TwilioPay();
+                public Builder()
+                {
+                }
+                public Builder WithPaymentId(string paymentId)
+                {
+                    _twilioPay.PaymentId= paymentId;
+                    return this;
+                }
+                public Builder WithBody(string body)
+                {
+                    _twilioPay.Body= body;
+                    return this;
+                }
+                public Builder WithMerchantName(string merchantName)
+                {
+                    _twilioPay.MerchantName= merchantName;
+                    return this;
+                }
+                public Builder WithCountryCode(string countryCode)
+                {
+                    _twilioPay.CountryCode= countryCode;
+                    return this;
+                }
+                public Builder WithCurrencyCode(string currencyCode)
+                {
+                    _twilioPay.CurrencyCode= currencyCode;
+                    return this;
+                }
+                public Builder WithItems(string items)
+                {
+                    _twilioPay.Items= items;
+                    return this;
+                }
+                public Builder WithTotalAmount(string totalAmount)
+                {
+                    _twilioPay.TotalAmount= totalAmount;
+                    return this;
+                }
+                public Builder WithMerchantIdentifier(string merchantIdentifier)
+                {
+                    _twilioPay.MerchantIdentifier= merchantIdentifier;
+                    return this;
+                }
+                public Builder WithPaymentUrl(string paymentUrl)
+                {
+                    _twilioPay.PaymentUrl= paymentUrl;
+                    return this;
+                }
+                public Builder WithPix(PayPix pix)
+                {
+                    _twilioPay.Pix= pix;
+                    return this;
+                }
+                public Builder WithBoleto(PayBoleto boleto)
+                {
+                    _twilioPay.Boleto= boleto;
+                    return this;
+                }
+                public Builder WithPaymentLink(PayPaymentLink paymentLink)
+                {
+                    _twilioPay.PaymentLink= paymentLink;
+                    return this;
+                }
+                public Builder WithPaymentOffsiteCard(PayPaymentOffsiteCard paymentOffsiteCard)
+                {
+                    _twilioPay.PaymentOffsiteCard= paymentOffsiteCard;
+                    return this;
+                }
+                public Builder WithOrderExpiration(string orderExpiration)
+                {
+                    _twilioPay.OrderExpiration= orderExpiration;
+                    return this;
+                }
+                public Builder WithOrderExpirationDescription(string orderExpirationDescription)
+                {
+                    _twilioPay.OrderExpirationDescription= orderExpirationDescription;
+                    return this;
+                }
+                public Builder WithSubtotalAmount(string subtotalAmount)
+                {
+                    _twilioPay.SubtotalAmount= subtotalAmount;
+                    return this;
+                }
+                public Builder WithTotalLabel(string totalLabel)
+                {
+                    _twilioPay.TotalLabel= totalLabel;
+                    return this;
+                }
+                public TwilioPay Build()
+                {
+                    return _twilioPay;
+                }
+            }
+        }
         public class WhatsappCard
         {
             [JsonProperty("body", NullValueHandling = NullValueHandling.Ignore)]
@@ -1148,6 +1466,8 @@ namespace Twilio.Rest.Content.V1
             public TwilioFlows TwilioFlows {get; private set;}
             [JsonProperty("twilio/schedule", NullValueHandling = NullValueHandling.Ignore)]
             public TwilioSchedule TwilioSchedule {get; private set;}
+            [JsonProperty("twilio/pay", NullValueHandling = NullValueHandling.Ignore)]
+            public TwilioPay TwilioPay {get; private set;}
             [JsonProperty("whatsapp/card", NullValueHandling = NullValueHandling.Ignore)]
             public WhatsappCard WhatsappCard {get; private set;}
             [JsonProperty("whatsapp/authentication", NullValueHandling = NullValueHandling.Ignore)]
@@ -1214,6 +1534,11 @@ namespace Twilio.Rest.Content.V1
                 public Builder WithTwilioSchedule(TwilioSchedule twilioSchedule)
                 {
                     _types.TwilioSchedule= twilioSchedule;
+                    return this;
+                }
+                public Builder WithTwilioPay(TwilioPay twilioPay)
+                {
+                    _types.TwilioPay= twilioPay;
                     return this;
                 }
                 public Builder WithWhatsappCard(WhatsappCard whatsappCard)
@@ -1383,6 +1708,18 @@ namespace Twilio.Rest.Content.V1
                 return new QuickReplyActionType(value);
             }
             public static readonly QuickReplyActionType QuickReply = new QuickReplyActionType("QUICK_REPLY");
+
+        }
+        [JsonConverter(typeof(StringEnumConverter))]
+        public sealed class TypeEnum : StringEnum
+        {
+            private TypeEnum(string value) : base(value) {}
+            public TypeEnum() {}
+            public static implicit operator TypeEnum(string value)
+            {
+                return new TypeEnum(value);
+            }
+            public static readonly TypeEnum OffsiteCardPay = new TypeEnum("OFFSITE_CARD_PAY");
 
         }
         [JsonConverter(typeof(StringEnumConverter))]

@@ -298,6 +298,35 @@ public class KnowledgeCreateResource : Resource
                 }
             }
         }
+        public class WebUrlFilters
+        {
+            [JsonProperty("includePatterns", NullValueHandling = NullValueHandling.Ignore)]
+            public List<string> IncludePatterns {get; private set;}
+            [JsonProperty("excludePatterns", NullValueHandling = NullValueHandling.Ignore)]
+            public List<string> ExcludePatterns {get; private set;}
+            public WebUrlFilters() { }
+            public class Builder
+            {
+                private WebUrlFilters _webUrlFilters = new WebUrlFilters();
+                public Builder()
+                {
+                }
+                public Builder WithIncludePatterns(List<string> includePatterns)
+                {
+                    _webUrlFilters.IncludePatterns= includePatterns;
+                    return this;
+                }
+                public Builder WithExcludePatterns(List<string> excludePatterns)
+                {
+                    _webUrlFilters.ExcludePatterns= excludePatterns;
+                    return this;
+                }
+                public WebUrlFilters Build()
+                {
+                    return _webUrlFilters;
+                }
+            }
+        }
         public class KnowledgeSourceTypes
         {
             [JsonConverter(typeof(StringEnumConverter))]
@@ -314,6 +343,8 @@ public class KnowledgeCreateResource : Resource
             public KnowledgeResource.CrawlPeriodEnum CrawlPeriod {get; private set;}
             [JsonProperty("errors", NullValueHandling = NullValueHandling.Ignore)]
             public List<KnowledgeResource.KnowledgeErrorGroup> Errors {get; private set;}
+            [JsonProperty("urlFilters", NullValueHandling = NullValueHandling.Ignore)]
+            public KnowledgeResource.WebUrlFilters UrlFilters {get; private set;}
             [JsonProperty("fileName", NullValueHandling = NullValueHandling.Ignore)]
             public string FileName {get; private set;}
             [JsonProperty("fileSize", NullValueHandling = NullValueHandling.Ignore)]
@@ -360,6 +391,11 @@ public class KnowledgeCreateResource : Resource
                 public Builder WithErrors(List<KnowledgeResource.KnowledgeErrorGroup> errors)
                 {
                     _knowledgeSourceTypes.Errors= errors;
+                    return this;
+                }
+                public Builder WithUrlFilters(KnowledgeResource.WebUrlFilters urlFilters)
+                {
+                    _knowledgeSourceTypes.UrlFilters= urlFilters;
                     return this;
                 }
                 public Builder WithFileName(string fileName)
@@ -530,6 +566,8 @@ public class KnowledgeCreateResource : Resource
             public KnowledgeResource.CrawlPeriodEnum CrawlPeriod {get; private set;}
             [JsonProperty("errors", NullValueHandling = NullValueHandling.Ignore)]
             public List<KnowledgeResource.KnowledgeErrorGroup> Errors {get; private set;}
+            [JsonProperty("urlFilters", NullValueHandling = NullValueHandling.Ignore)]
+            public KnowledgeResource.WebUrlFilters UrlFilters {get; private set;}
             public WebSourceDetails() { }
             public class Builder
             {
@@ -560,6 +598,11 @@ public class KnowledgeCreateResource : Resource
                 public Builder WithErrors(List<KnowledgeResource.KnowledgeErrorGroup> errors)
                 {
                     _webSourceDetails.Errors= errors;
+                    return this;
+                }
+                public Builder WithUrlFilters(KnowledgeResource.WebUrlFilters urlFilters)
+                {
+                    _webSourceDetails.UrlFilters= urlFilters;
                     return this;
                 }
                 public WebSourceDetails Build()

@@ -475,6 +475,8 @@ public class ConfigurationCreateResource : Resource
             public List<string> IntelligenceConfigurationIds {get; private set;}
             [JsonProperty("memoryExtractionEnabled", NullValueHandling = NullValueHandling.Ignore)]
             public bool? MemoryExtractionEnabled {get; private set;}
+            [JsonProperty("redactionConfigurationId", NullValueHandling = NullValueHandling.Ignore)]
+            public string RedactionConfigurationId {get; private set;}
             [JsonProperty("conversationsV1Bridge", NullValueHandling = NullValueHandling.Ignore)]
             public CreateConfigurationRequestConversationsV1Bridge ConversationsV1Bridge {get; private set;}
             public CreateConfigurationRequest() { }
@@ -522,6 +524,11 @@ public class ConfigurationCreateResource : Resource
                 public Builder WithMemoryExtractionEnabled(bool? memoryExtractionEnabled)
                 {
                     _createConfigurationRequest.MemoryExtractionEnabled= memoryExtractionEnabled;
+                    return this;
+                }
+                public Builder WithRedactionConfigurationId(string redactionConfigurationId)
+                {
+                    _createConfigurationRequest.RedactionConfigurationId= redactionConfigurationId;
                     return this;
                 }
                 public Builder WithConversationsV1Bridge(CreateConfigurationRequestConversationsV1Bridge conversationsV1Bridge)
@@ -700,6 +707,8 @@ public class ConfigurationCreateResource : Resource
             public List<string> IntelligenceConfigurationIds {get; private set;}
             [JsonProperty("memoryExtractionEnabled", NullValueHandling = NullValueHandling.Ignore)]
             public bool? MemoryExtractionEnabled {get; private set;}
+            [JsonProperty("redactionConfigurationId", NullValueHandling = NullValueHandling.Ignore)]
+            public string RedactionConfigurationId {get; private set;}
             [JsonProperty("conversationsV1Bridge", NullValueHandling = NullValueHandling.Ignore)]
             public PatchConfigurationRequestConversationsV1Bridge ConversationsV1Bridge {get; private set;}
             public PatchConfigurationRequest() { }
@@ -747,6 +756,11 @@ public class ConfigurationCreateResource : Resource
                 public Builder WithMemoryExtractionEnabled(bool? memoryExtractionEnabled)
                 {
                     _patchConfigurationRequest.MemoryExtractionEnabled= memoryExtractionEnabled;
+                    return this;
+                }
+                public Builder WithRedactionConfigurationId(string redactionConfigurationId)
+                {
+                    _patchConfigurationRequest.RedactionConfigurationId= redactionConfigurationId;
                     return this;
                 }
                 public Builder WithConversationsV1Bridge(PatchConfigurationRequestConversationsV1Bridge conversationsV1Bridge)
@@ -808,6 +822,8 @@ public class ConfigurationCreateResource : Resource
             public List<string> IntelligenceConfigurationIds {get; private set;}
             [JsonProperty("memoryExtractionEnabled", NullValueHandling = NullValueHandling.Ignore)]
             public bool? MemoryExtractionEnabled {get; private set;}
+            [JsonProperty("redactionConfigurationId", NullValueHandling = NullValueHandling.Ignore)]
+            public string RedactionConfigurationId {get; private set;}
             [JsonProperty("conversationsV1Bridge", NullValueHandling = NullValueHandling.Ignore)]
             public CreateConfigurationRequestConversationsV1Bridge ConversationsV1Bridge {get; private set;}
             public UpdateConfigurationRequest() { }
@@ -855,6 +871,11 @@ public class ConfigurationCreateResource : Resource
                 public Builder WithMemoryExtractionEnabled(bool? memoryExtractionEnabled)
                 {
                     _updateConfigurationRequest.MemoryExtractionEnabled= memoryExtractionEnabled;
+                    return this;
+                }
+                public Builder WithRedactionConfigurationId(string redactionConfigurationId)
+                {
+                    _updateConfigurationRequest.RedactionConfigurationId= redactionConfigurationId;
                     return this;
                 }
                 public Builder WithConversationsV1Bridge(CreateConfigurationRequestConversationsV1Bridge conversationsV1Bridge)
